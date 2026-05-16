@@ -1,0 +1,2 @@
+"""Paper2Wechat package."""
+

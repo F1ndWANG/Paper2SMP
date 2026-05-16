@@ -1,0 +1,84 @@
+topics:
+  latest_ai:
+    display_name: "AI 最新前沿"
+    keywords:
+      - large language model
+      - reasoning
+      - agent
+      - multimodal
+      - post-training
+      - reinforcement learning
+      - RAG
+      - long context
+      - diffusion model
+      - video generation
+      - test-time scaling
+      - tool use
+    arxiv_categories:
+      - cs.AI
+      - cs.CL
+      - cs.LG
+      - cs.CV
+
+  llm_post_training:
+    display_name: "大模型后训练"
+    keywords:
+      - large language model
+      - post-training
+      - reinforcement learning
+      - RLHF
+      - DPO
+      - GRPO
+      - process reward model
+      - reasoning model
+      - verifier
+    arxiv_categories:
+      - cs.CL
+      - cs.LG
+      - cs.AI
+
+  multimodal_llm:
+    display_name: "多模态大模型"
+    keywords:
+      - vision language model
+      - multimodal large language model
+      - visual reasoning
+      - OCR
+      - document understanding
+      - GUI agent
+      - VQA
+    arxiv_categories:
+      - cs.CV
+      - cs.CL
+      - cs.AI
+
+  agent:
+    display_name: "LLM Agent"
+    keywords:
+      - LLM agent
+      - tool use
+      - function calling
+      - planning
+      - memory
+      - multi-agent
+      - GUI agent
+      - web agent
+    arxiv_categories:
+      - cs.AI
+      - cs.CL
+      - cs.LG
+
+  aigc_generation:
+    display_name: "AIGC 图像与视频生成"
+    keywords:
+      - diffusion model
+      - text-to-image
+      - image generation
+      - video generation
+      - DiT
+      - FLUX
+      - Stable Diffusion
+      - ControlNet
+    arxiv_categories:
+      - cs.CV
+      - cs.LG

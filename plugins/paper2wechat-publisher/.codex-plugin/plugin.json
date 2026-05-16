@@ -1,0 +1,43 @@
+{
+  "name": "paper2wechat-publisher",
+  "version": "0.1.0",
+  "description": "Generate AI paper deep-read articles and create WeChat Official Account drafts from Codex.",
+  "author": {
+    "name": "F1nd",
+    "email": "",
+    "url": ""
+  },
+  "homepage": "https://local.paper2wechat",
+  "repository": "https://local.paper2wechat",
+  "license": "MIT",
+  "keywords": [
+    "wechat",
+    "papers",
+    "mcp",
+    "publishing",
+    "deepseek"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Paper2Wechat Publisher",
+    "shortDescription": "Generate WeChat AI paper drafts.",
+    "longDescription": "Use DeepSeek/OpenAI-compatible models, arXiv/Semantic Scholar collection, PDF parsing, model figure extraction, quality checks, and WeChat Official Account APIs to create draft-box articles from a topic.",
+    "developerName": "F1nd",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write",
+      "MCP"
+    ],
+    "websiteURL": "https://local.paper2wechat",
+    "privacyPolicyURL": "https://local.paper2wechat/privacy",
+    "termsOfServiceURL": "https://local.paper2wechat/terms",
+    "defaultPrompt": [
+      "按大模型后训练主题生成一篇公众号草稿",
+      "精读这篇 arXiv 论文并生成公众号文章",
+      "按多模态大模型主题生成公众号草稿"
+    ],
+    "brandColor": "#0F766E"
+  }
+}

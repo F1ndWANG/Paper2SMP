@@ -1,0 +1,31 @@
+paper_scoring:
+  weights:
+    frontier_score: 0.30
+    method_score: 0.25
+    experiment_score: 0.20
+    readability_score: 0.15
+    account_fit_score: 0.10
+
+  thresholds:
+    min_total_score: 75
+    min_auto_publish_score: 85
+
+  boost_keywords:
+    - GRPO
+    - reasoning
+    - multimodal
+    - agent
+    - RAG
+    - diffusion
+    - MoE
+    - long context
+    - benchmark
+    - ablation
+    - preference optimization
+
+  penalty_rules:
+    no_pdf: -30
+    no_experiment: -20
+    weak_baseline: -10
+    duplicate_title: -100
+

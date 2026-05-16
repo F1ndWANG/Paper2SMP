@@ -1,0 +1,40 @@
+wechat:
+  author: "Ziwen"
+  default_cover: "data/covers/default.png"
+  auto_publish: false
+  poll_publish_status: true
+  max_poll_times: 10
+  poll_interval_seconds: 30
+
+article:
+  min_words: 1200
+  max_words: 7000
+  language: "zh-CN"
+  style: "technical_wechat"
+  include_sections:
+    - "为什么要读这篇论文"
+    - "论文基本信息"
+    - "问题背景"
+    - "核心方法"
+    - "创新点总结"
+    - "实验结果分析"
+    - "局限性"
+    - "对项目的启发"
+    - "面试可能怎么问"
+    - "总结"
+
+quality_gate:
+  min_total_score: 70
+  min_fact_score: 70
+  min_format_score: 70
+  min_citation_score: 70
+  reject_if_no_pdf: false
+  reject_if_no_experiments: false
+  reject_if_duplicate: true
+  reject_if_sensitive_risk: true
+
+schedule:
+  enabled: false
+  cron: "30 9 * * 1,3,5"
+  timezone: "Asia/Shanghai"
+

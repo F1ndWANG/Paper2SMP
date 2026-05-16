@@ -1,0 +1,20 @@
+{
+  "name": "paper2wechat-local",
+  "interface": {
+    "displayName": "Paper2Wechat Local"
+  },
+  "plugins": [
+    {
+      "name": "paper2wechat-publisher",
+      "source": {
+        "source": "local",
+        "path": "./plugins/paper2wechat-publisher"
+      },
+      "policy": {
+        "installation": "INSTALLED_BY_DEFAULT",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

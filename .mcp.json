@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "paper2wechat": {
+      "command": "python",
+      "args": [
+        "plugins/paper2wechat-publisher/scripts/run_mcp.py"
+      ]
+    }
+  }
+}
