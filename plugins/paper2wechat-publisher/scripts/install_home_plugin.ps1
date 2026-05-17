@@ -4,8 +4,9 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..")).Path
 $pluginName = "paper2wechat-publisher"
 $sourcePlugin = Join-Path $repoRoot "plugins\$pluginName"
 $homeRoot = $HOME
-$homePlugin = Join-Path $homeRoot "plugins\$pluginName"
-$homeMarketplaceDir = Join-Path $homeRoot ".agents\plugins"
+$marketplaceRoot = Join-Path $homeRoot ".codex\marketplaces\paper2wechat-local"
+$homePlugin = Join-Path $marketplaceRoot "plugins\$pluginName"
+$homeMarketplaceDir = Join-Path $marketplaceRoot ".agents\plugins"
 $homeMarketplace = Join-Path $homeMarketplaceDir "marketplace.json"
 $codexConfig = Join-Path $homeRoot ".codex\config.toml"
 
@@ -77,8 +78,8 @@ Set-Content -LiteralPath $homeMarketplace -Value $marketplace -Encoding UTF8
 if (Test-Path -LiteralPath $codexConfig) {
     $configText = Get-Content -Raw -LiteralPath $codexConfig
     $marketplaceHeader = "[marketplaces.paper2wechat-local]"
+    $marketplaceSource = "\\?\$marketplaceRoot"
     if (-not $configText.Contains($marketplaceHeader)) {
-        $marketplaceSource = "\\?\$homeRoot"
         $timestamp = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
         $configText += @"
 
@@ -87,6 +88,12 @@ last_updated = "$timestamp"
 source_type = "local"
 source = '$marketplaceSource'
 "@
+    } else {
+        $configText = [regex]::Replace(
+            $configText,
+            "(?ms)(\[marketplaces\.paper2wechat-local\].*?^source\s*=\s*)'.*?'",
+            "`${1}'$marketplaceSource'"
+        )
     }
 
     $pluginHeader = '[plugins."paper2wechat-publisher@paper2wechat-local"]'

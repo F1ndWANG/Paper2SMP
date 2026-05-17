@@ -139,7 +139,9 @@ class Paper2WechatWorkflow:
         if not payload:
             raise RuntimeError(f"Article JSON not found or empty: {article_path}")
         article = ArticleDraft.from_dict(payload)
-        html = article.html or self.renderer.render(article.markdown)
+        article.markdown = self.writer._sanitize_publish_text(article.markdown)
+        html = self.renderer.render(article.markdown)
+        article.html = html
         validation = self.validator.validate(html)
         if not validation["passed"]:
             raise RuntimeError(f"HTML validation failed: {validation}")
@@ -171,7 +173,9 @@ class Paper2WechatWorkflow:
         if not payload:
             raise RuntimeError(f"Article JSON not found or empty: {article_path}")
         article = ArticleDraft.from_dict(payload)
-        html = article.html or self.renderer.render(article.markdown)
+        article.markdown = self.writer._sanitize_publish_text(article.markdown)
+        html = self.renderer.render(article.markdown)
+        article.html = html
         validation = self.validator.validate(html)
         if not validation["passed"]:
             raise RuntimeError(f"HTML validation failed: {validation}")

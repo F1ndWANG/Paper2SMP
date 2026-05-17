@@ -106,6 +106,9 @@ PDF：{paper.pdf_url}
 - 如需引用原文，只能使用极短摘录；优先转述，不要输出长块引用。
 - 不要声称“顶会接收”“SOTA”除非证据明确。
 - 每个关键技术判断都尽量绑定摘要或正文证据，避免只给结论不给理由。
+- 列表项必须一行一个完整条目，不要输出空列表项，也不要把“论文标题/作者/来源”等字段名和值拆成两行。
+- 微信公众号不支持 LaTeX/MathJax；公式必须写成纯文本，例如 Attention(Q,K,V)=softmax(QK^T/sqrt(d_k))V，不要输出 \\(...\\)、\\frac、\\sqrt 等 LaTeX 命令。
+- 不要输出 Markdown 表格；实验指标、对比结果和论文基本信息都用普通段落或项目列表表达。无法确认指标名称时，不要编造“指标A/指标B”。
 - 保持学术表达，但优先使用短句和清楚的因果关系，让非本领域读者也能跟上。
 - 文章长度控制在 2500 到 5000 中文字之间。
 """
@@ -242,6 +245,9 @@ PDF：{paper.pdf_url}
     def _sanitize_publish_text(self, text: str) -> str:
         text = self._strip_preface(text)
         text = self._shorten_long_blockquotes(text)
+        text = self._clean_empty_list_items(text)
+        text = self._merge_split_metadata_list_items(text)
+        text = self._normalize_metadata_list_items(text)
         replacements = {
             "绝对领先": "表现突出",
             "一定正确": "更可能稳定",
@@ -254,6 +260,70 @@ PDF：{paper.pdf_url}
         for source, target in replacements.items():
             text = text.replace(source, target)
         return text
+
+    def _clean_empty_list_items(self, text: str) -> str:
+        lines = []
+        for line in text.splitlines():
+            if re.match(r"^\s*(?:[-*+]|\d+[.)])\s*$", line):
+                continue
+            lines.append(line.rstrip())
+        return "\n".join(lines).strip()
+
+    def _normalize_metadata_list_items(self, text: str) -> str:
+        label_pattern = self._metadata_label_pattern()
+        pattern = re.compile(
+            rf"(?m)^(\s*[-*+]\s+)(?:\*\*)?\s*({label_pattern})\s*(?:\*\*)?\s*[:：]\s*(.+?)\s*$"
+        )
+
+        def replace(match: re.Match[str]) -> str:
+            label = re.sub(r"\s+", "", match.group(2))
+            return f"{match.group(1)}**{label}**：{match.group(3).strip()}"
+
+        return pattern.sub(replace, text)
+
+    def _merge_split_metadata_list_items(self, text: str) -> str:
+        label_pattern = self._metadata_label_pattern()
+        label_only = re.compile(rf"^(\s*[-*+]\s+)(?:\*\*)?\s*({label_pattern})\s*(?:\*\*)?\s*$")
+        value_line = re.compile(r"^\s*[:：]\s*(.+?)\s*$")
+        lines = text.splitlines()
+        merged: list[str] = []
+        index = 0
+        while index < len(lines):
+            label_match = label_only.match(lines[index])
+            if not label_match:
+                merged.append(lines[index])
+                index += 1
+                continue
+            value_index = index + 1
+            while value_index < len(lines) and not lines[value_index].strip():
+                value_index += 1
+            if value_index < len(lines):
+                value_match = value_line.match(lines[value_index])
+                if value_match:
+                    label = re.sub(r"\s+", "", label_match.group(2))
+                    merged.append(f"{label_match.group(1)}**{label}**：{value_match.group(1).strip()}")
+                    index = value_index + 1
+                    continue
+            merged.append(lines[index])
+            index += 1
+        return "\n".join(merged)
+
+    def _metadata_label_pattern(self) -> str:
+        labels = {
+            "论文标题",
+            "标题",
+            "作者",
+            "来源",
+            "发布时间",
+            "发布日期",
+            "链接",
+            "论文链接",
+            "分类",
+            "核心贡献",
+            "核心问题",
+            "关键主张",
+        }
+        return "|".join(r"\s*".join(map(re.escape, label)) for label in sorted(labels, key=len, reverse=True))
 
     def _strip_preface(self, text: str) -> str:
         heading = re.search(r"(?m)^##\s+", text)

@@ -85,3 +85,40 @@ def test_publish_text_strips_preface_and_shortens_long_quotes():
     assert "好的，下面是文章。" not in sanitized
     quote_line = next(line for line in sanitized.splitlines() if line.startswith("> "))
     assert len(quote_line) < 220
+
+
+def test_publish_text_removes_empty_bullets_and_normalizes_metadata():
+    writer = ArticleWriter(llm_client=DisabledLLMClient())
+    text = """## 论文基本信息
+
+-
+- 论 文 标 题： A Paper
+- 作者： Alice
+-
+- 分类： cs.CV
+"""
+
+    sanitized = writer._sanitize_publish_text(text)
+
+    assert "\n-\n" not in sanitized
+    assert "- **论文标题**：A Paper" in sanitized
+    assert "- **作者**：Alice" in sanitized
+    assert "- **分类**：cs.CV" in sanitized
+
+
+def test_publish_text_merges_split_metadata_value_lines():
+    writer = ArticleWriter(llm_client=DisabledLLMClient())
+    text = """## 论文基本信息
+
+- **论文标题**
+：A Paper
+
+- 作者
+：Alice
+"""
+
+    sanitized = writer._sanitize_publish_text(text)
+
+    assert "- **论文标题**：A Paper" in sanitized
+    assert "- **作者**：Alice" in sanitized
+    assert "\n：A Paper" not in sanitized
